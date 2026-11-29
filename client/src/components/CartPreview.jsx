@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useCart } from '../context/CartContext.jsx';
 import { imageSrc } from '../utils/imageSrc.js';
+import CheckoutButton from './CheckoutButton.jsx';
 import './CartPreview.css';
 
 function CartPreview() {
@@ -14,8 +15,6 @@ function CartPreview() {
     removeItem,
     clearCart,
   } = useCart();
-
-  const [purchased, setPurchased] = useState(false);
 
   // Cierra el panel al hacer clic fuera del carrito.
   useEffect(() => {
@@ -41,32 +40,7 @@ function CartPreview() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [cartOpen, closeCart]);
 
-  // Conserva el mensaje de compra simulada hasta conectar el endpoint.
-  useEffect(() => {
-    if (!purchased) return;
-
-    const timer = setTimeout(() => {
-      setPurchased(false);
-      closeCart();
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, [purchased, closeCart]);
-
   if (!cartOpen) return null;
-
-  function handleCheckout() {
-    clearCart();
-    setPurchased(true);
-  }
-
-  if (purchased) {
-    return (
-      <div className="cart-preview" role="status">
-        <p className="cart-preview-success">¡Gracias por tu compra! (simulada)</p>
-      </div>
-    );
-  }
 
   if (cart.length === 0) {
     return (
@@ -133,13 +107,7 @@ function CartPreview() {
         <span>${cartTotal.toLocaleString('es-AR')}</span>
       </div>
 
-      <button
-        type="button"
-        className="cart-preview-checkout"
-        onClick={handleCheckout}
-      >
-        Continuar compra
-      </button>
+      <CheckoutButton />
 
       <button
         type="button"
