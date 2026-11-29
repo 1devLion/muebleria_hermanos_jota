@@ -1,45 +1,47 @@
-// Carga backend/.env antes de leer process.env
-require('dotenv').config();
+// Carga backend/.env antes de leer process.env.
+require("dotenv").config();
 
-const express = require('express');
-const cors = require('cors');
-const logger = require('./middlewares/logger');
-const errorHandler = require('./middlewares/errorHandler');
-
-// Función de conexión
-const connectDB = require('./config/db');
+const express = require("express");
+const cors = require("cors");
+const logger = require("./middlewares/logger");
+const errorHandler = require("./middlewares/errorHandler");
+const connectDB = require("./config/db");
 
 const app = express();
-// 3001 to avoid conflicting with the React dev server.
 const PORT = process.env.PORT || 3001;
 
-// Origin of the React client (Vite dev server, 5173 by default). Can be overridden with the CLIENT_ORIGIN env variable.
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+// Se puede cambiar este origen con CLIENT_ORIGIN.
+const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 
 app.use(logger);
 app.use(express.json());
-
-// CORS enabled only for the client.
 app.use(cors({ origin: CLIENT_ORIGIN }));
 
-app.get('/', (req, res) => {
-    res.json({ mensaje: 'Bienvenido al servidor de Mueblería Hermanos Jota' });
+app.get("/", (req, res) => {
+  res.json({ mensaje: "Bienvenido al servidor de Mueblería Hermanos Jota" });
 });
 
-const productosRouter = require('./routes/products.routes');
-app.use('/api/productos', productosRouter);
+const authRouter = require("./routes/auth.routes");
+const productosRouter = require("./routes/products.routes");
+const pedidosRouter = require("./routes/orders.routes");
 
-// Unknown routes -> JSON 404.
+app.use("/api/auth", authRouter);
+app.use("/api/productos", productosRouter);
+app.use("/api/pedidos", pedidosRouter);
+
+// Las rutas desconocidas responden con un 404 en JSON.
 app.use((req, res) => {
-    res.status(404).json({ mensaje: `Ruta no encontrada: ${req.method} ${req.originalUrl}` });
+  res.status(404).json({
+    mensaje: `Ruta no encontrada: ${req.method} ${req.originalUrl}`,
+  });
 });
 
-// The error handler always goes at the end of the chain.
+// El manejador de errores va al final de la cadena de middlewares.
 app.use(errorHandler);
 
-// Conecta a la base y recién después escucha (connectDB corta el proceso si falla).
+// El servidor empieza a escuchar cuando se conecta a la base.
 connectDB().then(() => {
-    app.listen(PORT, () => {
-        console.log(`Servidor corriendo exitosamente en el puerto ${PORT}`);
-    });
+  app.listen(PORT, () => {
+    console.log(`Servidor corriendo exitosamente en el puerto ${PORT}`);
+  });
 });
