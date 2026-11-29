@@ -1,25 +1,36 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 import './Navbar.css';
 
-// end: en "/" solo está activo si la URL es exactamente "/".
-const LINKS = [
+const PUBLIC_LINKS = [
   { to: '/', label: 'Inicio', end: true },
-  { to: '/productos', label: 'Productos' }, // activo también en /productos/:id
+  { to: '/productos', label: 'Productos' },
   { to: '/contacto', label: 'Contacto' },
-  { to: '/admin/crear-producto', label: 'Administración' },
 ];
 
-// cartCount: productos en el carrito. onCartClick: abre la vista previa.
-// children: se dibuja dentro de .navbar-cart (ahí va <CartPreview />).
+// El carrito sigue llegando por props en este commit.
+// Lo conectamos a useCart cuando migremos el estado global.
 function Navbar({ cartCount = 0, onCartClick, children }) {
+  const { user, loading, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/');
+  }
+
   return (
     <header className="navbar">
-      <Link to="/" className="navbar-logo" aria-label="Mueblería Hermanos Jota - Inicio">
+      <Link
+        to="/"
+        className="navbar-logo"
+        aria-label="Mueblería Hermanos Jota - Inicio"
+      >
         <img src="/img/ui/logo.svg" alt="Logo de la empresa" />
       </Link>
 
       <nav className="navbar-nav" aria-label="Navegación principal">
-        {LINKS.map((link) => (
+        {PUBLIC_LINKS.map((link) => (
           <NavLink
             key={link.to}
             to={link.to}
@@ -31,6 +42,50 @@ function Navbar({ cartCount = 0, onCartClick, children }) {
             {link.label}
           </NavLink>
         ))}
+
+        <div className="navbar-session">
+          {loading ? (
+            <span className="navbar-session-status" role="status">
+              Validando sesión...
+            </span>
+          ) : user ? (
+            <>
+              <span className="navbar-user">{user.nombre}</span>
+
+              <NavLink to="/mis-pedidos" className="navbar-link">
+                Mis pedidos
+              </NavLink>
+
+              <NavLink to="/perfil" className="navbar-link">
+                Perfil
+              </NavLink>
+
+              {user.rol === 'admin' && (
+                <NavLink to="/admin/crear-producto" className="navbar-link">
+                  Administración
+                </NavLink>
+              )}
+
+              <button
+                type="button"
+                className="navbar-link navbar-logout"
+                onClick={handleLogout}
+              >
+                Cerrar sesión
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className="navbar-link">
+                Iniciar sesión
+              </NavLink>
+
+              <NavLink to="/registro" className="navbar-link">
+                Registrarse
+              </NavLink>
+            </>
+          )}
+        </div>
 
         <div className="navbar-cart">
           <button
