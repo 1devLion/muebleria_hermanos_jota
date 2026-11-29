@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 import './Navbar.css';
 
 const PUBLIC_LINKS = [
@@ -8,10 +9,9 @@ const PUBLIC_LINKS = [
   { to: '/contacto', label: 'Contacto' },
 ];
 
-// El carrito sigue llegando por props en este commit.
-// Lo conectamos a useCart cuando migremos el estado global.
-function Navbar({ cartCount = 0, onCartClick, children }) {
+function Navbar({ children }) {
   const { user, loading, logout } = useAuth();
+  const { cartCount, toggleCart } = useCart();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -91,7 +91,7 @@ function Navbar({ cartCount = 0, onCartClick, children }) {
           <button
             type="button"
             className="cart-widget"
-            onClick={onCartClick}
+            onClick={toggleCart}
             aria-label={`Ver carrito, ${cartCount} productos`}
           >
             <span aria-hidden="true">🛒</span>
