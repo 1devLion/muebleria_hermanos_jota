@@ -1,0 +1,99 @@
+/* Página de contacto: fondo Alabastro con dos tarjetas blancas (formulario + datos) */
+.contacto {
+  padding: 2rem 1rem 3rem;
+  background-color: var(--color-fondo);
+  font-family: var(--fuente-primaria);
+}
+
+.contacto-encabezado {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.contacto-encabezado h1 {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.contacto-encabezado p {
+  margin: 0;
+}
+
+/* Celular: una tarjeta debajo de la otra */
+.contacto-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Dentro de esta página el formulario ocupa todo el ancho de su columna */
+.contacto-contenido .formulario-contacto {
+  width: 100%;
+  margin: 0;
+}
+
+.contacto-informacion {
+  padding: 1.75rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-secundario);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.05);
+}
+
+.contacto-informacion h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
+}
+
+.dato-contacto {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-fondo);
+}
+
+.dato-contacto:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dato-contacto h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--fuente-secundaria);
+  font-size: 1.05rem;
+  color: var(--color-secundario-oscuro);
+}
+
+.dato-contacto p,
+.dato-contacto address {
+  margin: 0 0 0.5rem;
+  font-style: normal;
+}
+
+.dato-contacto a {
+  color: var(--color-primario);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.dato-contacto a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+/* Pantallas amplias: formulario y datos lado a lado */
+@media (min-width: 768px) {
+  .contacto {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .contacto-contenido {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .contacto-contenido > * {
+    flex: 1;
+  }
+}

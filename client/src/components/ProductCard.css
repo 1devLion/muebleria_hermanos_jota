@@ -1,85 +1,162 @@
+/* ---------- Card ---------- */
 .product-card {
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease;
   display: flex;
   flex-direction: column;
+  flex: 0 1 280px; /* ancho fijo de 280px, se achica si falta lugar */
+  width: 280px;
+  max-width: 100%;
+  text-align: left; /* texto alineado igual en Inicio y en Productos */
+  background-color: var(--color-fondo, #f5e6d3);
+  border: 1px solid var(--color-acento-suave, #c47a6d);
+  border-radius: var(--radio-card, 10px);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .product-card:hover {
   transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
 }
 
+/* ---------- Imagen ----------
+   Los .webp son PNG transparentes: el fondo Rosa Polvoriento es el que da el color. */
 .product-image {
   width: 100%;
   height: 200px;
   object-fit: cover;
+  background-color: var(--color-acento-suave, #c47a6d);
 }
 
+/* ---------- Información ---------- */
 .product-info {
-  padding: 16px;
+  flex: 1; /* ocupa el resto de la card: los botones quedan siempre alineados abajo */
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.4rem;
+  padding: 1rem;
 }
 
+.product-info h3 {
+  margin: 0;
+  font-family: var(--fuente-secundaria, "Playfair Display", Georgia, serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-primario, #a0522d);
+}
+
+/* Descripción corta (máximo 3 líneas para que todas las cards midan parecido) */
+.product-description {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-secundario-oscuro, #4f6b3a);
+
+  /* Recorte a 3 líneas: la versión con prefijo funciona hoy en todos los
+     navegadores; la estándar (line-clamp) es la que dejará de dar el aviso */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* margin-top:auto empuja precio + acabado + botones al fondo de la card */
 .product-price {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: #8b5a2b; /* Tono madera elegante */
+  margin: auto 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primario, #a0522d);
 }
 
 .product-finish {
-  font-size: 0.9rem;
-  color: #666;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #6e4b38;
+}
+
+/* ---------- Acciones ---------- */
+.product-actions {
+  display: flex;
+  align-items: stretch; /* el botón principal iguala la altura del carrito */
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .btn-detalle {
-  margin-top: 8px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  font-family: var(--fuente-primaria, "Inter", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-align: center;
-  background-color: #8b5a2b;
-  color: white;
-  padding: 8px 12px;
-  border-radius: 4px;
   text-decoration: none;
-  font-weight: 500;
-  transition: background-color 0.2s;
+  color: #ffffff;
+  background-color: var(--color-primario, #a0522d);
+  border: 1px solid var(--color-primario, #a0522d);
+  border-radius: var(--radio-boton, 7px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-detalle:hover {
-  background-color: #6f4721;
+  background-color: var(--color-primario-oscuro, #8c4526);
+  border-color: var(--color-primario-oscuro, #8c4526);
+  box-shadow: 0 4px 10px rgba(160, 82, 45, 0.22);
+  transform: translateY(-1px);
 }
 
-.product-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.product-actions .btn-detalle {
-  flex: 1;
-  margin-top: 0;
+.btn-detalle:active {
+  transform: translateY(1px);
 }
 
 .btn-agregar {
-  background: none;
-  border: 1px solid #8b5a2b;
-  border-radius: 4px;
-  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--color-primario, #a0522d);
+  background-color: rgba(160, 82, 45, 0.2);
+  border: 1px solid var(--color-primario, #a0522d);
+  border-radius: var(--radio-boton, 7px);
   cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-agregar:hover {
-  background-color: rgba(139, 90, 43, 0.12);
+  background-color: rgba(160, 82, 45, 0.3);
+  box-shadow: 0 4px 10px rgba(160, 82, 45, 0.18);
+  transform: translateY(-1px);
 }
 
-.btn-detalle {
-  display: inline-block;
-  text-align: center;
-  text-decoration: none;
+.btn-agregar:active {
+  transform: translateY(1px);
+}
+
+/* Celulares: una card por fila, a lo ancho */
+@media (max-width: 500px) {
+  .product-card {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }

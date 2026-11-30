@@ -22,22 +22,21 @@
   left: 8%;
   transform: translateY(-50%);
   max-width: 90%;
-  padding: 1.5rem;
-  background-color: rgba(
-    245,
-    230,
-    211,
-    0.85
-  ); /* fondo de la marca con transparencia, para dar contraste sobre la foto */
-  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  /* fondo de la marca con transparencia, para dar contraste sobre la foto */
+  background-color: rgba(245, 230, 211, 0.88);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: var(--radio-card, 10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .hero-content h1 {
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
 .hero-content p {
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
 }
 
 .hero-button {
@@ -46,12 +45,21 @@
   text-decoration: none;
   background-color: var(--color-primario);
   color: #ffffff;
-  border-radius: 6px;
-  transition: opacity 0.2s ease;
+  border-radius: var(--radio-boton, 7px);
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
 
 .hero-button:hover {
-  opacity: 0.85;
+  background-color: var(--color-primario-oscuro);
+  box-shadow: 0 4px 10px rgba(160, 82, 45, 0.3);
+  transform: translateY(-1px);
+}
+
+.hero-button:active {
+  transform: translateY(1px);
 }
 
 /* Mobile: banner más bajo y tarjeta a lo ancho */
@@ -64,6 +72,6 @@
     left: 5%;
     right: 5%;
     max-width: none;
-    padding: 1rem;
+    padding: 1.1rem;
   }
 }

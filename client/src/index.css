@@ -2,6 +2,8 @@
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -9,6 +11,10 @@ body {
   min-height: 100vh;
 }
 
+/* #root es columna: Navbar arriba, <main> al medio (crece) y Footer siempre abajo,
+   incluso en páginas cortas (404, contacto, formularios). */
 #root {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
