@@ -92,17 +92,53 @@
   border-color: var(--color-primario, #a0522d);
 }
 
-.navbar-user,
 .navbar-session-status {
   color: var(--color-primario, #a0522d);
   font-family: var(--fuente-primaria, "Inter", sans-serif);
   font-weight: 600;
 }
 
+/* Usuario logueado: pastilla clickeable hacia /perfil (reemplaza el link "Perfil") */
+.navbar-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 160px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-acento-suave, #c47a6d);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--color-primario, #a0522d);
+  font-family: var(--fuente-primaria, "Inter", sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.navbar-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-user:hover,
+.navbar-user--active {
+  background-color: rgba(160, 82, 45, 0.12);
+  border-color: var(--color-primario, #a0522d);
+}
+
+.navbar-user:focus-visible {
+  outline: 2px solid var(--color-acento, #d4a437);
+  outline-offset: 3px;
+}
+
 .navbar-logout {
   padding: 0;
   border: 0;
   background: none;
+  font-size: inherit; /* el <button> trae su propio tamaño: sin esto se ve más chico que el resto */
   cursor: pointer;
 }
 
@@ -169,7 +205,6 @@
   }
 
   .navbar-user {
-    width: 100%;
-    text-align: center;
+    max-width: 120px;
   }
 }
