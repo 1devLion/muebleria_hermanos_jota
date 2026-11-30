@@ -1,10 +1,10 @@
 import { ProductList } from '../components/ProductList.jsx';
 
-function Productos({ onAddToCart }) {
+function Productos() {
   return (
     <main>
       <h1>Productos</h1>
-      <ProductList onAddToCart={onAddToCart} />
+      <ProductList />
     </main>
   );
 }

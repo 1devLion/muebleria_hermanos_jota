@@ -1,74 +1,46 @@
-import { useEffect, useState } from 'react';
-import './CartPreview.css';
+import { useEffect } from 'react';
+import { useCart } from '../context/CartContext.jsx';
 import { imageSrc } from '../utils/imageSrc.js';
+import CheckoutButton from './CheckoutButton.jsx';
+import './CartPreview.css';
 
-// Vista previa del carrito (desplegable bajo el ícono del Navbar).
-// Todo el estado vive en App.jsx; este componente solo muestra y avisa.
-function CartPreview({
-  open,
-  cart,
-  total,
-  onClose,
-  onIncrement,
-  onDecrement,
-  onRemove,
-  onClear,
-  onCheckout,
-}) {
-  const [purchased, setPurchased] = useState(false);
+function CartPreview() {
+  const {
+    cart,
+    cartTotal,
+    cartOpen,
+    closeCart,
+    incrementItem,
+    decrementItem,
+    removeItem,
+    clearCart,
+  } = useCart();
 
-  // Cierra el panel al hacer click fuera del carrito.
-  // Se usa mousedown (no click): al apretar "−" o "✕" el botón puede salir del DOM
-  // antes de que llegue el click y se detectaría como "click afuera".
+  // Cierra el panel al hacer clic fuera del carrito.
   useEffect(() => {
-    if (!open) return;
+    if (!cartOpen) return;
 
     function handleMouseDown(event) {
-      if (!event.target.closest('.navbar-cart')) onClose();
+      if (!event.target.closest('.navbar-cart')) closeCart();
     }
 
     document.addEventListener('mousedown', handleMouseDown);
     return () => document.removeEventListener('mousedown', handleMouseDown);
-  }, [open, onClose]);
+  }, [cartOpen, closeCart]);
 
-  // Cierra con Escape.
+  // También se puede cerrar con Escape.
   useEffect(() => {
-    if (!open) return;
+    if (!cartOpen) return;
 
     function handleKeyDown(event) {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') closeCart();
     }
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+  }, [cartOpen, closeCart]);
 
-  // Después de la compra simulada, muestra el agradecimiento 1,5 s y cierra.
-  useEffect(() => {
-    if (!purchased) return;
-
-    const timer = setTimeout(() => {
-      setPurchased(false);
-      onClose();
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, [purchased, onClose]);
-
-  if (!open) return null;
-
-  function handleCheckout() {
-    onCheckout();
-    setPurchased(true);
-  }
-
-  if (purchased) {
-    return (
-      <div className="cart-preview" role="status">
-        <p className="cart-preview-success">¡Gracias por tu compra! (simulada)</p>
-      </div>
-    );
-  }
+  if (!cartOpen) return null;
 
   if (cart.length === 0) {
     return (
@@ -88,35 +60,40 @@ function CartPreview({
               alt={item.name}
               className="cart-preview-image"
             />
+
             <div className="cart-preview-info">
               <p className="cart-preview-name">{item.name}</p>
               <p className="cart-preview-subtotal">
                 ${(item.price * item.quantity).toLocaleString('es-AR')}
               </p>
+
               <div className="cart-preview-qty">
                 <button
                   type="button"
                   className="cart-qty-btn"
-                  onClick={() => onDecrement(item.id)}
+                  onClick={() => decrementItem(item.id)}
                   aria-label={`Restar unidad de ${item.name}`}
                 >
                   −
                 </button>
+
                 <span className="cart-qty-value">{item.quantity}</span>
+
                 <button
                   type="button"
                   className="cart-qty-btn"
-                  onClick={() => onIncrement(item.id)}
+                  onClick={() => incrementItem(item.id)}
                   aria-label={`Sumar unidad de ${item.name}`}
                 >
                   +
                 </button>
               </div>
             </div>
+
             <button
               type="button"
               className="cart-preview-remove"
-              onClick={() => onRemove(item.id)}
+              onClick={() => removeItem(item.id)}
               aria-label={`Quitar ${item.name}`}
             >
               ✕
@@ -127,13 +104,16 @@ function CartPreview({
 
       <div className="cart-preview-total">
         <span>Total</span>
-        <span>${total.toLocaleString('es-AR')}</span>
+        <span>${cartTotal.toLocaleString('es-AR')}</span>
       </div>
 
-      <button type="button" className="cart-preview-checkout" onClick={handleCheckout}>
-        Continuar compra
-      </button>
-      <button type="button" className="cart-preview-clear" onClick={onClear}>
+      <CheckoutButton />
+
+      <button
+        type="button"
+        className="cart-preview-clear"
+        onClick={clearCart}
+      >
         Vaciar carrito
       </button>
     </div>
