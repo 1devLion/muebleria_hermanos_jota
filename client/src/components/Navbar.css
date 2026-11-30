@@ -98,23 +98,37 @@
   font-weight: 600;
 }
 
-/* Usuario logueado: pastilla clickeable hacia /perfil (reemplaza el link "Perfil") */
-.navbar-user {
+.navbar-user-icon {
+  flex-shrink: 0;
+}
+
+/* Pastillas de sesión: usuario (link a /perfil) y "Cerrar sesión" comparten exactamente el mismo marco */
+.navbar-user,
+.navbar-link.navbar-logout {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 160px;
-  padding: 4px 12px;
+  height: 32px;
+  padding: 0 14px;
   border: 1px solid var(--color-acento-suave, #c47a6d);
   border-radius: 999px;
+  background: none;
   text-decoration: none;
   color: var(--color-primario, #a0522d);
   font-family: var(--fuente-primaria, "Inter", sans-serif);
   font-size: 0.9rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
+}
+
+.navbar-user {
+  max-width: 160px;
 }
 
 .navbar-user-name {
@@ -123,8 +137,13 @@
   white-space: nowrap;
 }
 
+.navbar-link.navbar-logout::after {
+  display: none;
+}
+
 .navbar-user:hover,
-.navbar-user--active {
+.navbar-user--active,
+.navbar-link.navbar-logout:hover {
   background-color: rgba(160, 82, 45, 0.12);
   border-color: var(--color-primario, #a0522d);
 }
@@ -132,29 +151,6 @@
 .navbar-user:focus-visible {
   outline: 2px solid var(--color-acento, #d4a437);
   outline-offset: 3px;
-}
-
-.navbar-logout {
-  padding: 4px 12px;
-  border: 1px solid var(--color-acento-suave, #c47a6d);
-  border-radius: 999px;
-  background: none;
-  font-size: 0.9rem; /* mismo tamaño que la pastilla del usuario */
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-/* Mismo marco que .navbar-user: sin subrayado dorado, resalta con fondo */
-.navbar-logout::after {
-  display: none;
-}
-
-.navbar-logout:hover {
-  background-color: rgba(160, 82, 45, 0.12);
-  border-color: var(--color-primario, #a0522d);
 }
 
 /* Carrito (el <CartPreview /> se posiciona relativo a este contenedor) */
