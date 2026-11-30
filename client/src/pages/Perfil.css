@@ -1,0 +1,85 @@
+.perfil-page {
+  width: min(700px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+  color: var(--color-texto, #2c2c2a);
+  font-family: var(--fuente-primaria, "Inter", sans-serif);
+}
+
+.perfil-page h1 {
+  margin: 0 0 1.75rem;
+  color: var(--color-primario, #a0522d);
+  font-family: var(--fuente-secundaria, "Playfair Display", Georgia, serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.perfil-page > p,
+.perfil-datos {
+  padding: 1.5rem;
+  border: 1px solid var(--color-acento-suave, #c47a6d);
+  border-radius: var(--radio-card, 10px);
+  background-color: var(--color-fondo, #f5e6d3);
+  box-shadow: var(--sombra-suave, 0 3px 12px rgb(75 48 31 / 8%));
+}
+
+.perfil-page > p {
+  margin: 0;
+  color: var(--color-texto-suave, #4a4a47);
+  text-align: center;
+}
+
+.perfil-datos p {
+  margin: 0;
+  padding: 0.65rem 0;
+  color: var(--color-texto, #2c2c2a);
+  overflow-wrap: anywhere;
+}
+
+.perfil-datos p + p {
+  border-top: 1px solid var(--color-acento-suave, #c47a6d);
+}
+
+.perfil-datos strong {
+  color: var(--color-primario, #a0522d);
+}
+
+.perfil-logout {
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: var(--radio-boton, 7px);
+  background-color: var(--color-primario, #a0522d);
+  color: #fff;
+  font-family: var(--fuente-primaria, "Inter", sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.perfil-logout:hover {
+  background-color: var(--color-primario-oscuro, #8c4526);
+}
+
+.perfil-logout:focus-visible {
+  outline: 2px solid var(--color-acento, #d4a437);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .perfil-page > p,
+  .perfil-datos {
+    padding: 1.1rem;
+  }
+
+  .perfil-logout {
+    width: 100%;
+  }
+}

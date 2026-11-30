@@ -1,0 +1,103 @@
+.mis-pedidos-page {
+  width: min(1100px, calc(100% - 2rem));
+  min-height: 55vh;
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+  color: var(--color-texto, #2c2c2a);
+  font-family: var(--fuente-primaria, "Inter", sans-serif);
+}
+
+.mis-pedidos-page h1 {
+  margin: 0 0 2rem;
+  color: var(--color-primario, #a0522d);
+  font-family: var(--fuente-secundaria, "Playfair Display", Georgia, serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mis-pedidos-estado,
+.mis-pedidos-error,
+.mis-pedidos-vacio {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--color-borde, #e5d4c3);
+  border-radius: var(--radio-card, 10px);
+  background-color: var(--color-fondo, #f5e6d3);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mis-pedidos-estado,
+.mis-pedidos-vacio {
+  color: var(--color-texto-suave, #4a4a47);
+}
+
+.mis-pedidos-error {
+  border-color: #e2aaa4;
+  background-color: #f8e3df;
+  color: #812f25;
+}
+
+.mis-pedidos-lista,
+.pedido-productos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mis-pedidos-lista {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pedido-card {
+  padding: 1.5rem;
+  border: 1px solid var(--color-borde, #e5d4c3);
+  border-radius: var(--radio-card, 10px);
+  background-color: var(--color-fondo, #f5e6d3);
+  box-shadow: var(--sombra-suave, 0 3px 12px rgb(75 48 31 / 8%));
+}
+
+.pedido-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-borde, #e5d4c3);
+}
+
+.pedido-fecha {
+  color: var(--color-texto-suave, #4a4a47);
+}
+
+.pedido-total {
+  color: var(--color-primario, #a0522d);
+  font-weight: 700;
+}
+
+.pedido-productos {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  color: var(--color-texto, #2c2c2a);
+}
+
+@media (max-width: 600px) {
+  .mis-pedidos-page {
+    padding-top: 2rem;
+  }
+
+  .pedido-card {
+    padding: 1.1rem;
+  }
+
+  .pedido-cabecera {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
