@@ -1,16 +1,32 @@
 /* Identidad de marca: paleta de colores y tipografía, según Manual de Marca */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap");
 
 :root {
+  /* Paleta oficial */
   --color-primario: #a0522d; /* Siena Tostado — marca, títulos principales */
   --color-secundario: #87a96b; /* Verde Salvia — acentos, sustentabilidad */
   --color-fondo: #f5e6d3; /* Alabastro Cálido — fondos, fotografía */
   --color-acento: #d4a437; /* Vara de Oro — detalles premium */
   --color-acento-suave: #c47a6d; /* Rosa Polvoriento — acentos suaves */
 
+  /* Derivados (mismos tonos, ajustados para legibilidad y estados hover) */
+  --color-primario-oscuro: #8c4526; /* hover de botones primarios */
+  --color-secundario-oscuro: #4f6b3a; /* Verde Salvia para TEXTO (contraste 4.9:1 sobre Alabastro) */
+  --color-pagina: #ffffff; /* fondo general: hace "respirar" las cards color Alabastro */
+  --color-input: #fffaf5; /* fondo de buscadores e inputs */
+  --color-texto: #2c2c2a;
+  --color-texto-suave: #4a4a47;
+
+  /* Tipografías */
   --fuente-primaria: "Inter", sans-serif;
   --fuente-secundaria: "Playfair Display", Georgia, serif;
+
+  /* Forma y profundidad compartidas */
+  --radio-card: 10px;
+  --radio-boton: 7px;
+  --sombra-suave: 0 2px 7px rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 7px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* Reset básico */
@@ -19,10 +35,10 @@
 }
 
 body {
-  margin: 0;
-  background-color: var(--color-fondo);
+  background-color: var(--color-pagina);
   font-family: var(--fuente-primaria);
-  color: #222;
+  color: var(--color-texto);
+  cursor: default; /* evita el cursor de texto al clickear en partes de la página */
 }
 
 img {
@@ -67,13 +83,68 @@ h2 {
   color: var(--color-primario);
 }
 
-/* Evita el cursor de texto al clickear en partes de la página */
-body {
-  cursor: default;
-}
-
 a,
 button,
 [role="button"] {
   cursor: pointer;
+}
+
+/* ---------- Páginas (<main>) ---------- */
+
+/* El contenido crece y empuja el footer al final (el layout flex está en index.css) */
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  padding-bottom: 2.5rem;
+}
+
+/* Título de página: Productos, Contacto, Crear producto, 404... */
+main > h1 {
+  margin: 2rem 1rem 1.25rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+/* Mensajes sueltos (cargando, error, 404) */
+main > p {
+  padding: 0 1rem;
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+/* Link suelto debajo de un mensaje (ej. "Volver al inicio") */
+main > a {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto;
+  color: var(--color-primario);
+  font-weight: 500;
+}
+
+main > a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+/* ---------- Detalles de interacción globales ---------- */
+
+/* Anillo de foco visible (teclado) con la Vara de Oro de la marca */
+:focus-visible {
+  outline: 3px solid rgba(212, 164, 55, 0.55);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(212, 164, 55, 0.35);
+}
+
+/* Respeta a quienes tienen las animaciones desactivadas en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
