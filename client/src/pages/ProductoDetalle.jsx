@@ -3,8 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ProductDetail } from '../components/ProductDetail.jsx';
 import { getProductById } from '../services/productsApi.js';
 
-function ProductoDetalle({ onAddToCart }) {
-  const { id } = useParams(); // id que viene de /productos/:id
+function ProductoDetalle() {
+  const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -18,15 +18,18 @@ function ProductoDetalle({ onAddToCart }) {
     getProductById(id)
       .then(setProduct)
       .catch((err) => {
-        // 404: no existe. 400: el id no tiene formato válido. Ambos son "no encontrado".
-        if (err.status === 404 || err.status === 400) setNotFound(true);
-        else setError(err.message);
+        if (err.status === 404 || err.status === 400) {
+          setNotFound(true);
+        } else {
+          setError(err.message);
+        }
       })
       .finally(() => setLoading(false));
   }, [id]);
 
   if (loading) return <main><p>Cargando producto...</p></main>;
   if (error) return <main><p>Error: {error}</p></main>;
+
   if (notFound) {
     return (
       <main>
@@ -38,7 +41,7 @@ function ProductoDetalle({ onAddToCart }) {
 
   return (
     <main>
-      <ProductDetail product={product} onAddToCart={onAddToCart} />
+      <ProductDetail product={product} />
     </main>
   );
 }
