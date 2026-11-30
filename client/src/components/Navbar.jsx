@@ -50,14 +50,8 @@ function Navbar({ children }) {
             </span>
           ) : user ? (
             <>
-              <span className="navbar-user">{user.nombre}</span>
-
               <NavLink to="/mis-pedidos" className="navbar-link">
                 Mis pedidos
-              </NavLink>
-
-              <NavLink to="/perfil" className="navbar-link">
-                Perfil
               </NavLink>
 
               {user.rol === 'admin' && (
@@ -65,6 +59,27 @@ function Navbar({ children }) {
                   Administración
                 </NavLink>
               )}
+
+              <NavLink
+                to="/perfil"
+                className={({ isActive }) =>
+                  isActive ? 'navbar-user navbar-user--active' : 'navbar-user'
+                }
+                title="Ver mi perfil"
+              >
+                <svg
+                  className="navbar-user-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z" />
+                </svg>
+                <span className="navbar-user-name">{user.nombre}</span>
+              </NavLink>
 
               <button
                 type="button"
