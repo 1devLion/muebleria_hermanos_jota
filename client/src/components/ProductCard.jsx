@@ -14,6 +14,8 @@ export const ProductCard = ({ product, onAddToCart }) => {
       <img src={imageSrc(product.imagenUrl)} alt={product.nombre} className="product-image" />
       <div className="product-info">
         <h3>{product.nombre}</h3>
+        {/* Descripción corta (opcional en el modelo); el CSS la limita a 3 líneas */}
+        {product.descripcion && <p className="product-description">{product.descripcion}</p>}
         <p className="product-price">${product.precio.toLocaleString('es-AR')}</p>
         {product.acabado && (
           <p className="product-finish">Acabado: {finish ? finish.name : product.acabado}</p>
